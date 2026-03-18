@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Funding - Digital Banking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2c5282;
+            --accent: #38b2ac;
+            --accent-hover: #319795;
+            --gold: #d69e2e;
+            --danger: #e53e3e;
+            --success: #48bb78;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --bg: #1a202c;
+            --card-bg: #2d3748;
+            --text: #f7fafc;
+            --text-light: #a0aec0;
+            --border: #4a5568;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 178, 172, 0.1);
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 1rem;
+            top: 2.7rem;
+            color: var(--text-light);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(26, 54, 93, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--primary);
+            border: 2px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: var(--bg);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background: var(--bg);
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+        }
+
+        .nav-link i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .notification-btn:hover {
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .user-profile:hover {
+            background: var(--bg);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .balance-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .balance-trend {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .quick-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .quick-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .quick-btn i {
+            font-size: 1.5rem;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.income {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success);
+        }
+
+        .stat-icon.expense {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger);
+        }
+
+        .stat-icon.savings {
+            background: rgba(56, 178, 172, 0.1);
+            color: var(--accent);
+        }
+
+        .stat-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .stat-change {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .positive { color: var(--success); }
+        .negative { color: var(--danger); }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .view-all {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        .transaction-list {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-item:hover {
+            background: var(--bg);
+            margin: 0 -1rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            border-radius: 12px;
+        }
+
+        .transaction-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .transaction-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .transaction-icon.deposit {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success);
+        }
+
+        .transaction-icon.withdrawal {
+            background: rgba(229, 62, 62, 0.1);
+            color: var(--danger);
+        }
+
+        .transaction-icon.transfer {
+            background: rgba(56, 178, 172, 0.1);
+            color: var(--accent);
+        }
+
+        .transaction-details h4 {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .transaction-details p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .transaction-amount {
+            text-align: right;
+        }
+
+        .transaction-amount h4 {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .transaction-amount.credit {
+            color: var(--success);
+        }
+
+        .transaction-amount.debit {
+            color: var(--danger);
+        }
+
+        .transaction-amount p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.4s;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: var(--bg);
+            color: var(--danger);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .amount-input {
+            position: relative;
+        }
+
+        .amount-input::before {
+            content: '$';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .amount-input input {
+            padding-left: 2rem;
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .credit-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s;
+        }
+
+        .credit-card:hover {
+            transform: scale(1.02);
+        }
+
+        .credit-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 35px;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-chip::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 60%;
+            border: 2px solid rgba(0,0,0,0.3);
+            border-radius: 4px;
+        }
+
+        .card-number {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .card-holder {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-type {
+            font-size: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-box {
+                margin: 1rem;
+                padding: 2rem;
+            }
+        }
+
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 1rem; }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--card-bg);
+            border-left: 4px solid var(--success);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideIn 0.3s;
+            min-width: 300px;
+        }
+
+        .toast.error {
+            border-left-color: var(--danger);
+        }
+
+        .toast.warning {
+            border-left-color: var(--gold);
+        }
+
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            height: 300px;
+            position: relative;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .settings-group {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .settings-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+
+        .toggle {
+            width: 50px;
+            height: 26px;
+            background: var(--border);
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle.active {
+            background: var(--success);
+        }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .toggle.active::after {
+            left: 26px;
+        }
+
+        .transfer-preview {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .transfer-amount-big {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .transfer-details {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .hint-box {
+            background: rgba(56, 178, 172, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .hint-box strong {
+            color: var(--primary);
+        }
+
+        .receipt {
+            background: white;
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .receipt::before {
+            content: '✂';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg);
+            padding: 0 1rem;
+            color: var(--text-light);
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px dashed var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0;
+        }
+
+        .receipt-total {
+            border-top: 2px dashed var(--border);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .edit-profile-form {
+            display: none;
+        }
+
+        .edit-profile-form.active {
+            display: block;
+        }
+
+        .profile-display {
+            display: block;
+        }
+
+        .profile-display.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-box">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Trust Funding</h1>
+                <p>Secure Digital Banking for the Modern World</p>
+            </div>
+            
+            <div class="hint-box" id="setupHint">
+                <i class="fas fa-info-circle"></i>
+                <strong>Setup Required:</strong> Edit the CONFIGURATION section in the code to set your login credentials.
+            </div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Username or Email</label>
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Sign In Securely
+                </button>
+                
+                <div class="security-badge">
+                    <i class="fas fa-lock"></i> 256-bit SSL Encryption
+                </div>
+            </form>
+            
+            <button class="btn btn-secondary" onclick="showDemoHint()">
+                <i class="fas fa-question-circle"></i> Where do I set my password?
+            </button>
+            
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-light); font-size: 0.9rem;">
+                <button style="color: var(--accent); text-decoration: none; background: none; border: none; cursor: pointer; font-size: 0.9rem;" onclick="showForgotPassword()">Forgot password?</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-shield-alt"></i>
+                <h2>Trust Funding</h2>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <button class="nav-link active" onclick="showPage('overview')">
+                        <i class="fas fa-home"></i>
+                        <span>Overview</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showPage('accounts')">
+                        <i class="fas fa-wallet"></i>
+                        <span>Accounts</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showPage('transfer')">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transfer</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showPage('cards')">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Cards</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showPage('investments')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Investments</span>
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showPage('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                </li>
+                <li class="nav-item" style="margin-top: 2rem;">
+                    <button class="nav-link" onclick="logout()" style="color: var(--danger);">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <div class="user-menu">
+                    <button class="notification-btn" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notifBadge">3</span>
+                    </button>
+                    <div class="user-profile" onclick="showPage('settings')">
+                        <div class="user-avatar" id="headerAvatar">JD</div>
+                        <div>
+                            <div style="font-weight: 600;" id="headerName">John Doe</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Premium Member</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overview Page -->
+            <div class="page-section active" id="overview">
+                <div class="cards-grid">
+                    <!-- Main Balance Card -->
+                    <div class="card balance-card">
+                        <div class="balance-header">
+                            <span class="balance-label">Total Balance</span>
+                            <i class="fas fa-eye" style="cursor: pointer;" onclick="toggleBalance()" id="eyeIcon"></i>
+                        </div>
+                        <div class="balance-amount" id="totalBalance">$24,562.80</div>
+                        <div class="balance-trend">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12.5% this month</span>
+                        </div>
+                        
+                        <div class="quick-actions">
+                            <button class="quick-btn" onclick="openModal('sendMoneyModal')">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Send</span>
+                            </button>
+                            <button class="quick-btn" onclick="openModal('addMoneyModal')">
+                                <i class="fas fa-plus"></i>
+                                <span>Add Money</span>
+                            </button>
+                            <button class="quick-btn" onclick="showPage('cards')">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Cards</span>
+                            </button>
+                            <button class="quick-btn" onclick="showPage('investments')">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>Invest</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="card stat-card">
+                        <div class="stat-icon income">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Income</p>
+                            <h3 id="incomeDisplay">$8,420.00</h3>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> +8.2%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-icon expense">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Expenses</p>
+                            <h3 id="expenseDisplay">$3,280.50</h3>
+                            <div class="stat-change negative">
+                                <i class="fas fa-arrow-up"></i> +2.4%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card stat-card">
+                        <div class="stat-icon savings">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Savings</p>
+                            <h3 id="savingsDisplay">$12,150.00</h3>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i> +15.3%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="chart-container">
+                    <div class="section-header">
+                        <h3 class="section-title">Spending Analytics</h3>
+                        <select id="chartPeriod" onchange="updateChart()" style="padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text);">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30">Last 30 Days</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                    <canvas id="spendingChart" style="width: 100%; height: 200px;"></canvas>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="section-header">
+                    <h3 class="section-title">Recent Transactions</h3>
+                    <button class="view-all" onclick="showPage('accounts')">View All</button>
+                </div>
+                
+                <div class="transaction-list" id="transactionList">
+                    <!-- Transactions populated by JS -->
+                </div>
+            </div>
+
+            <!-- Accounts Page -->
+            <div class="page-section" id="accounts">
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary);">Checking Account</h3>
+                        <div style="font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem;" id="checkingBalance">$12,450.80</div>
+                        <p style="color: var(--text-light); margin-bottom: 1rem;">**** 4582</p>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" style="flex: 1;" onclick="openModal('sendMoneyModal')">Transfer</button>
+                            <button class="btn btn-secondary" style="flex: 1;" onclick="downloadStatements()">Statements</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary);">Savings Account</h3>
+                        <div style="font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--success);" id="savingsBalance">$24,562.80</div>
+                        <p style="color: var(--text-light); margin-bottom: 1rem;">**** 8821</p>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" style="flex: 1;" onclick="openModal('addMoneyModal')">Deposit</button>
+                            <button class="btn btn-secondary" style="flex: 1;" onclick="showToast('Withdrawal feature coming soon', 'info')">Withdraw</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary);">Investment Account</h3>
+                        <div style="font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent);" id="investmentBalance">$8,920.00</div>
+                        <p style="color: var(--text-light); margin-bottom: 1rem;">**** 3391</p>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" style="flex: 1;" onclick="showToast('Trading platform loading...', 'info')">Trade</button>
+                            <button class="btn btn-secondary" style="flex: 1;" onclick="showPortfolio()">Portfolio</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;">All Transactions</h3>
+                    <div class="transaction-list" id="allTransactionsList" style="box-shadow: none; padding: 0;">
+                        <!-- All transactions populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transfer Page -->
+            <div class="page-section" id="transfer">
+                <div class="card" style="max-width: 600px; margin: 0 auto;">
+                    <h2 style="margin-bottom: 2rem; color: var(--primary);">Send Money</h2>
+                    
+                    <div class="form-group">
+                        <label>From Account</label>
+                        <select id="fromAccount" style="width: 100%; padding: 0.875rem; border: 2px solid var(--border); border-radius: 12px; background: var(--card-bg); color: var(--text);">
+                            <option value="checking">Checking Account ($12,450.80)</option>
+                            <option value="savings">Savings Account ($24,562.80)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Recipient Name</label>
+                        <input type="text" id="recipientName" placeholder="Enter recipient name" style="background: var(--card-bg); color: var(--text);">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Recipient Account/Email</label>
+                        <input type="text" id="recipientAccount" placeholder="Account number, email, or phone" style="background: var(--card-bg); color: var(--text);">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <div class="amount-input">
+                            <input type="number" id="transferAmountInput" placeholder="0.00" min="0.01" step="0.01" style="background: var(--card-bg); color: var(--text);">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Note (Optional)</label>
+                        <input type="text" id="transferNote" placeholder="What's this for?" style="background: var(--card-bg); color: var(--text);">
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="processTransferFromPage()">
+                        <i class="fas fa-paper-plane"></i> Send Money
+                    </button>
+                </div>
+                
+                <div class="card" style="max-width: 600px; margin: 2rem auto 0;">
+                    <h3 style="margin-bottom: 1rem;">Quick Contacts</h3>
+                    <div style="display: flex; gap: 1rem; overflow-x: auto; padding: 0.5rem;">
+                        <div style="text-align: center; min-width: 80px; cursor: pointer;" onclick="selectQuickContact('Sarah Miller', 'sarah.miller@email.com')">
+                            <div style="width: 60px; height: 60px; background: var(--accent); border-radius: 50%; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">SM</div>
+                            <div style="font-size: 0.85rem;">Sarah M.</div>
+                        </div>
+                        <div style="text-align: center; min-width: 80px; cursor: pointer;" onclick="selectQuickContact('Mike Johnson', 'mike.j@email.com')">
+                            <div style="width: 60px; height: 60px; background: var(--primary); border-radius: 50%; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">MJ</div>
+                            <div style="font-size: 0.85rem;">Mike J.</div>
+                        </div>
+                        <div style="text-align: center; min-width: 80px; cursor: pointer;" onclick="selectQuickContact('Emma Lewis', 'emma.lewis@email.com')">
+                            <div style="width: 60px; height: 60px; background: var(--success); border-radius: 50%; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">EL</div>
+                            <div style="font-size: 0.85rem;">Emma L.</div>
+                        </div>
+                        <div style="text-align: center; min-width: 80px; cursor: pointer;" onclick="showToast('Add new contact feature coming soon', 'info')">
+                            <div style="width: 60px; height: 60px; background: var(--gold); border-radius: 50%; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">+</div>
+                            <div style="font-size: 0.85rem;">Add New</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards Page -->
+            <div class="page-section" id="cards">
+                <div class="cards-grid">
+                    <div class="credit-card" id="card1">
+                        <div>
+                            <div class="card-chip"></div>
+                        </div>
+                        <div class="card-number">•••• •••• •••• 4582</div>
+                        <div class="card-footer">
+                            <div>
+                                <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 0.25rem;">CARD HOLDER</div>
+                                <div class="card-holder" id="cardHolderName1">JOHN DOE</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 0.25rem;">EXPIRES</div>
+                                <div>12/28</div>
+                            </div>
+                            <div class="card-type">
+                                <i class="fab fa-cc-visa"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="credit-card" id="card2" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div>
+                            <div class="card-chip"></div>
+                        </div>
+                        <div class="card-number">•••• •••• •••• 8821</div>
+                        <div class="card-footer">
+                            <div>
+                                <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 0.25rem;">CARD HOLDER</div>
+                                <div class="card-holder" id="cardHolderName2">JOHN DOE</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 0.25rem;">EXPIRES</div>
+                                <div>09/27</div>
+                            </div>
+                            <div class="card-type">
+                                <i class="fab fa-cc-mastercard"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;">Card Management</h3>
+                    <div class="settings-group" style="margin-bottom: 0;">
+                        <div class="settings-item">
+                            <div>
+                                <div style="font-weight: 600;">Freeze Card</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Temporarily disable transactions</div>
+                            </div>
+                            <div class="toggle" id="freezeToggle" onclick="toggleCardFreeze()"></div>
+                        </div>
+                        <div class="settings-item">
+                            <div>
+                                <div style="font-weight: 600;">Online Payments</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Enable e-commerce transactions</div>
+                            </div>
+                            <div class="toggle active" id="onlineToggle" onclick="toggleSetting(this, 'Online payments')"></div>
+                        </div>
+                        <div class="settings-item">
+                            <div>
+                                <div style="font-weight: 600;">ATM Withdrawals</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Allow cash withdrawals</div>
+                            </div>
+                            <div class="toggle active" id="atmToggle" onclick="toggleSetting(this, 'ATM withdrawals')"></div>
+                        </div>
+                        <div class="settings-item">
+                            <div>
+                                <div style="font-weight: 600;">Contactless Payments</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Tap to pay functionality</div>
+                            </div>
+                            <div class="toggle active" id="contactlessToggle" onclick="toggleSetting(this, 'Contactless payments')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investments Page -->
+            <div class="page-section" id="investments">
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">Portfolio Value</h3>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--success);" id="portfolioValue">$45,280.50</div>
+                        <div style="color: var(--success); margin-top: 0.5rem;">
+                            <i class="fas fa-arrow-up"></i> +5.2% ($2,240)
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">Total Return</h3>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--accent);">+18.4%</div>
+                        <div style="color: var(--text-light); margin-top: 0.5rem;">Since inception</div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">Dividends</h3>
+                        <div style="font-size: 2.5rem; font-weight: 800; color: var(--gold);" id="dividendsValue">$420.00</div>
+                        <div style="color: var(--text-light); margin-top: 0.5rem;">This quarter</div>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;">Your Holdings</h3>
+                    <div class="transaction-list" style="box-shadow: none; padding: 0;">
+                        <div class="transaction-item" onclick="showInvestmentDetail('AAPL', 'Apple Inc.', 50, 8450.00, 12.5)">
+                            <div class="transaction-info">
+                                <div class="transaction-icon" style="background: rgba(26, 54, 93, 0.1); color: var(--primary);">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h4>Apple Inc. (AAPL)</h4>
+                                    <p>50 shares</p>
+                                </div>
+                            </div>
+                            <div class="transaction-amount">
+                                <h4>$8,450.00</h4>
+                                <p style="color: var(--success);">+12.5%</p>
+                            </div>
+                        </div>
+                        <div class="transaction-item" onclick="showInvestmentDetail('NVDA', 'NVIDIA Corp', 20, 12280.00, 28.4)">
+                            <div class="transaction-info">
+                                <div class="transaction-icon" style="background: rgba(56, 178, 172, 0.1); color: var(--accent);">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h4>NVIDIA (NVDA)</h4>
+                                    <p>20 shares</p>
+                                </div>
+                            </div>
+                            <div class="transaction-amount">
+                                <h4>$12,280.00</h4>
+                                <p style="color: var(--success);">+28.4%</p>
+                            </div>
+                        </div>
+                        <div class="transaction-item" onclick="showInvestmentDetail('BTC', 'Bitcoin', 0.25, 10750.00, -3.2)">
+                            <div class="transaction-info">
+                                <div class="transaction-icon" style="background: rgba(214, 158, 46, 0.1); color: var(--gold);">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="transaction-details">
+                                    <h4>Bitcoin (BTC)</h4>
+                                    <p>0.25 BTC</p>
+                                </div>
+                            </div>
+                            <div class="transaction-amount">
+                                <h4>$10,750.00</h4>
+                                <p style="color: var(--danger);">-3.2%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page-section" id="settings">
+                <!-- Profile Section -->
+                <div class="settings-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--primary);">Profile Information</h3>
+                        <button class="btn btn-secondary" style="width: auto; margin: 0; padding: 0.5rem 1rem;" onclick="toggleEditProfile()">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                    
+                    <!-- Display Mode -->
+                    <div id="profileDisplay" class="profile-display">
+                        <div class="settings-item">
+                            <div>
+                                <div style="font-weight: 600;">Full Name</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);" id="displayName">John Doe</div>
+                            </div>
+                            <i class="fas fa-user" style="color: var(--text-light);"></i>
+                        </div>
+                        <div class="settings-item">
+                            <div>
+                                <div style="font-weight: 600;">Email</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);" id="displayEmail">john@example.com</div>
+                            </div>
+                            <i class="fas fa-envelope" style="color: var(--text-light);"></i>
+                        </div>
+                        <div class="settings-item">
+                            <div>
+                                <div style="font-weight: 600;">Phone</div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);" id="displayPhone">+1 (555) 123-4567</div>
+                            </div>
+                            <i class="fas fa-phone" style="color: var(--text-light);"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Edit Mode -->
+                    <div id="profileEdit" class="edit-profile-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="editName" value="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="editEmail" value="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="editPhone" value="+1 (555) 123-4567">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveProfile()" style="margin-right: 0.5rem;">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                        <button class="btn btn-secondary" onclick="toggleEditProfile()" style="width: auto;">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div class="settings-group">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Security</h3>
+                    <div class="settings-item">
+                        <div>
+                            <div style="font-weight: 600;">Two-Factor Authentication</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Secure your account with 2FA</div>
+                        </div>
+                        <div class="toggle active" id="tfaToggle" onclick="toggleSetting(this, 'Two-Factor Authentication')"></div>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div style="font-weight: 600;">Biometric Login</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Use fingerprint or face ID</div>
+                        </div>
+                        <div class="toggle" id="bioToggle" onclick="toggleBiometric()"></div>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div style="font-weight: 600;">Transaction Notifications</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Email alerts for all transactions</div>
+                        </div>
+                        <div class="toggle active" id="notifToggle" onclick="toggleSetting(this, 'Transaction notifications')"></div>
+                    </div>
+                </div>
+                
+                <!-- Preferences Section -->
+                <div class="settings-group">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Preferences</h3>
+                    <div class="settings-item">
+                        <div>
+                            <div style="font-weight: 600;">Dark Mode</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Switch to dark theme</div>
+                        </div>
+                        <div class="toggle" id="darkModeToggle" onclick="toggleDarkMode()"></div>
+                    </div>
+                    <div class="settings-item">
+                        <div>
+                            <div style="font-weight: 600;">Compact View</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Reduce spacing in dashboard</div>
+                        </div>
+                        <div class="toggle" id="compactToggle" onclick="toggleCompactMode()"></div>
+                    </div>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="settings-group">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Account</h3>
+                    <div class="settings-item" style="cursor: pointer;" onclick="downloadStatements()">
+                        <div>
+                            <div style="font-weight: 600;">Download Statements</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Get monthly PDF reports</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-light);"></i>
+                    </div>
+                    <div class="settings-item" style="cursor: pointer;" onclick="showToast('Support team contacted', 'success')">
+                        <div>
+                            <div style="font-weight: 600;">Contact Support</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Get help with your account</div>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color: var(--text-light);"></i>
+                    </div>
+                    <div class="settings-item" style="cursor: pointer; color: var(--danger);" onclick="logout()">
+                        <div>
+                            <div style="font-weight: 600;">Logout</div>
+                            <div style="font-size: 0.85rem;">Sign out of all devices</div>
+                        </div>
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Send Money Modal -->
+    <div class="modal" id="sendMoneyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Send Money</h2>
+                <button class="close-btn" onclick="closeModal('sendMoneyModal')">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label>From Account</label>
+                <select id="modalFromAccount" style="width: 100%; padding: 0.875rem; border: 2px solid var(--border); border-radius: 12px; background: var(--card-bg); color: var(--text);">
+                    <option value="checking">Checking Account ($12,450.80)</option>
+                    <option value="savings">Savings Account ($24,562.80)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Recipient Name</label>
+                <input type="text" id="modalRecipientName" placeholder="Enter recipient name" style="background: var(--card-bg); color: var(--text);">
+            </div>
+            
+            <div class="form-group">
+                <label>Recipient Email or Account</label>
+                <input type="text" id="modalRecipientAccount" placeholder="email@example.com or account number" style="background: var(--card-bg); color: var(--text);">
+            </div>
+            
+            <div class="form-group">
+                <label>Amount</label>
+                <div class="amount-input">
+                    <input type="number" id="modalTransferAmount" placeholder="0.00" min="0.01" step="0.01" style="background: var(--card-bg); color: var(--text);">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Note (Optional)</label>
+                <input type="text" id="modalTransferNote" placeholder="What's this for?" style="background: var(--card-bg); color: var(--text);">
+            </div>
+            
+            <button class="btn btn-primary btn-full" onclick="confirmSendMoney()">
+                <i class="fas fa-paper-plane"></i> Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- Confirm Transfer Modal -->
+    <div class="modal" id="confirmTransferModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirm Transfer</h2>
+                <button class="close-btn" onclick="closeModal('confirmTransferModal')">&times;</button>
+            </div>
+            
+            <div class="transfer-preview">
+                <div style="color: var(--text-light); margin-bottom: 0.5rem;">You are sending</div>
+                <div class="transfer-amount-big" id="confirmTransferAmount">$0.00</div>
+                <div class="transfer-details">
+                    <p><i class="fas fa-user"></i> To: <span id="confirmRecipient">Sarah Miller</span></p>
+                    <p style="margin-top: 0.5rem;"><i class="fas fa-university"></i> From: <span id="confirmFromAccount">Checking Account</span></p>
+                    <p style="margin-top: 0.5rem;"><i class="fas fa-sticky-note"></i> Note: <span id="confirmNote">-</span></p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Enter PIN to confirm</label>
+                <input type="password" id="transferPin" placeholder="••••" maxlength="4" style="text-align: center; letter-spacing: 1rem; font-size: 1.5rem; background: var(--card-bg); color: var(--text);">
+            </div>
+            
+            <button class="btn btn-primary btn-full" onclick="executeTransfer()">
+                <i class="fas fa-lock"></i> Confirm Secure Transfer
+            </button>
+        </div>
+    </div>
+
+    <!-- Transfer Success/Receipt Modal -->
+    <div class="modal" id="receiptModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2 class="modal-title" style="color: var(--success);"><i class="fas fa-check-circle"></i> Success!</h2>
+                <button class="close-btn" onclick="closeModal('receiptModal')">&times;</button>
+            </div>
+            
+            <div class="receipt" id="transferReceipt">
+                <div class="receipt-header">
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">TRUST FUNDING</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-light);">Digital Banking Receipt</p>
+                </div>
+                
+                <div class="receipt-row">
+                    <span>Transaction ID:</span>
+                    <span id="receiptId">TF-2024-001</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Date:</span>
+                    <span id="receiptDate">Oct 24, 2024</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Time:</span>
+                    <span id="receiptTime">14:30:22</span>
+                </div>
+                <div class="receipt-row">
+                    <span>From:</span>
+                    <span id="receiptFrom">Checking</span>
+                </div>
+                <div class="receipt-row">
+                    <span>To:</span>
+                    <span id="receiptTo">Sarah Miller</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Amount:</span>
+                    <span id="receiptAmount">$500.00</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Fee:</span>
+                    <span>$0.00</span>
+                </div>
+                
+                <div class="receipt-total">
+                    <div class="receipt-row">
+                        <span>TOTAL DEBITED:</span>
+                        <span id="receiptTotal">$500.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-success btn-full" onclick="downloadReceipt()">
+                <i class="fas fa-download"></i> Download Receipt
+            </button>
+            <button class="btn btn-secondary" onclick="closeModal('receiptModal')" style="margin-top: 0.5rem;">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Money Modal -->
+    <div class="modal" id="addMoneyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Add Money</h2>
+                <button class="close-btn" onclick="closeModal('addMoneyModal')">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label>To Account</label>
+                <select id="depositToAccount" style="width: 100%; padding: 0.875rem; border: 2px solid var(--border); border-radius: 12px; background: var(--card-bg); color: var(--text);">
+                    <option value="checking">Checking Account</option>
+                    <option value="savings">Savings Account</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Amount</label>
+                <div class="amount-input">
+                    <input type="number" id="depositAmountInput" placeholder="0.00" min="0.01" step="0.01" style="background: var(--card-bg); color: var(--text);">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="depositMethod" style="width: 100%; padding: 0.875rem; border: 2px solid var(--border); border-radius: 12px; background: var(--card-bg); color: var(--text);">
+                    <option>Bank Transfer (ACH)</option>
+                    <option>Debit Card</option>
+                    <option>Credit Card</option>
+                    <option>Wire Transfer</option>
+                    <option>Mobile Check Deposit</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Reference (Optional)</label>
+                <input type="text" id="depositReference" placeholder="e.g. Paycheck, Refund, etc." style="background: var(--card-bg); color: var(--text);">
+            </div>
+            
+            <button class="btn btn-primary btn-full" onclick="processDeposit()">
+                <i class="fas fa-plus-circle"></i> Add Funds
+            </button>
+        </div>
+    </div>
+
+    <!-- Transaction Detail Modal -->
+    <div class="modal" id="transactionDetailModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Transaction Details</h2>
+                <button class="close-btn" onclick="closeModal('transactionDetailModal')">&times;</button>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div id="detailIcon" style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; background: rgba(56, 178, 172, 0.1); color: var(--accent);">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h2 id="detailAmount" style="font-size: 2rem; font-weight: 800;">-$500.00</h2>
+                <p id="detailStatus" style="color: var(--success); font-weight: 600;">Completed</p>
+            </div>
+            
+            <div style="background: var(--bg); border-radius: 12px; padding: 1.5rem;">
+                <div style="margin-bottom: 1rem;">
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.25rem;">Description</p>
+                    <p id="detailDescription" style="font-weight: 600;">Transfer to Sarah Miller</p>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.25rem;">Transaction ID</p>
+                    <p id="detailId" style="font-weight: 600; font-family: monospace;">TF-2024-001</p>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.25rem;">Date & Time</p>
+                    <p id="detailDate" style="font-weight: 600;">Oct 24, 2024 at 2:30 PM</p>
+                </div>
+                <div>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.25rem;">Category</p>
+                    <p id="detailCategory" style="font-weight: 600;">Transfer</p>
+                </div>
+            </div>
+            
+            <button class="btn btn-secondary btn-full" onclick="closeModal('transactionDetailModal')" style="margin-top: 1rem;">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ============================================
+        // CONFIGURATION - EDIT THESE 3 LINES ONLY
+        // ============================================
+        const MY_EMAIL = "johnrobertts06@gmail.com";        // ← Change this to your email
+        const MY_PASSWORD = "Hope@360";     // ← Change this to your password  
+        const MY_NAME = "John Robert";                      // ← Change this to your full name
+        // ============================================
+
+        // State Management
+        let currentUser = null;
+        let balanceVisible = true;
+        let currentBalance = 24562.80;
+        let transactions = [
+            { id: 1, type: 'deposit', title: 'Salary Deposit', desc: 'From: TechCorp Inc.', amount: 5420.00, date: 'Today, 9:00 AM', icon: 'fa-arrow-down', positive: true, category: 'Income', status: 'Completed' },
+            { id: 2, type: 'withdrawal', title: 'Whole Foods Market', desc: 'Grocery Shopping', amount: -156.40, date: 'Yesterday', icon: 'fa-shopping-basket', positive: false, category: 'Food', status: 'Completed' },
+            { id: 3, type: 'transfer', title: 'Transfer to Savings', desc: 'Monthly savings', amount: -1000.00, date: 'Yesterday', icon: 'fa-exchange-alt', positive: false, category: 'Transfer', status: 'Completed' },
+            { id: 4, type: 'withdrawal', title: 'Netflix Subscription', desc: 'Monthly payment', amount: -15.99, date: 'Mar 1, 2026', icon: 'fa-play', positive: false, category: 'Entertainment', status: 'Completed' },
+            { id: 5, type: 'deposit', title: 'Refund', desc: 'From: Amazon.com', amount: 49.99, date: 'Feb 28, 2026', icon: 'fa-undo', positive: true, category: 'Refund', status: 'Completed' }
+        ];
+
+        // Temporary storage for transfer data
+        let pendingTransfer = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTransactions();
+            renderAllTransactions();
+            initChart();
+            
+            // Login Form Handler
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+
+            // Check if default credentials are still set
+            if (MY_EMAIL === "your-email@example.com") {
+                document.getElementById('setupHint').style.display = 'block';
+            } else {
+                document.getElementById('setupHint').style.display = 'none';
+            }
+        });
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Check if setup is complete
+            if (MY_EMAIL === "your-email@example.com") {
+                showToast('Please configure your credentials in the code first!', 'error');
+                return;
+            }
+            
+            // Validate credentials
+            if (username === MY_EMAIL && password === MY_PASSWORD) {
+                currentUser = { name: MY_NAME, email: MY_EMAIL };
+                
+                // Update UI with user info
+                updateUserInterface();
+                
+                // Show dashboard
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                
+                showToast(`Welcome back, ${MY_NAME}!`, 'success');
+            } else {
+                showToast('Invalid email or password', 'error');
+            }
+        }
+
+        function updateUserInterface() {
+            // Update header
+            document.getElementById('headerName').textContent = MY_NAME;
+            
+            // Update avatar initials
+            const initials = MY_NAME.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('headerAvatar').textContent = initials;
+            
+            // Update card holder names
+            const cardName = MY_NAME.toUpperCase();
+            document.getElementById('cardHolderName1').textContent = cardName;
+            document.getElementById('cardHolderName2').textContent = cardName;
+            
+            // Update profile display
+            document.getElementById('displayName').textContent = MY_NAME;
+            document.getElementById('displayEmail').textContent = MY_EMAIL;
+            document.getElementById('editName').value = MY_NAME;
+            document.getElementById('editEmail').value = MY_EMAIL;
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            showToast('Logged out successfully', 'success');
+        }
+
+        function showDemoHint() {
+            alert(`To set your login credentials:\n\n1. Open this HTML file in a text editor\n2. Find the section marked "CONFIGURATION - EDIT THESE 3 LINES ONLY"\n3. Change:\n   MY_EMAIL = "your-email@example.com"\n   MY_PASSWORD = "YourSecurePassword123!"\n   MY_NAME = "Your Name"\n\n4. Save the file and refresh the page`);
+        }
+
+        function showForgotPassword() {
+            if (MY_EMAIL === "your-email@example.com") {
+                showToast('Default credentials: Check the code setup instructions', 'info');
+            } else {
+                showToast('Please contact support to reset your password', 'info');
+            }
+        }
+
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+            
+            // Update title
+            const titles = {
+                'overview': 'Dashboard Overview',
+                'accounts': 'My Accounts',
+                'transfer': 'Send Money',
+                'cards': 'Card Management',
+                'investments': 'Investment Portfolio',
+                'settings': 'Settings'
+            };
+            document.getElementById('pageTitle').textContent = titles[pageName];
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find the clicked nav link and make it active
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(pageName)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function renderTransactions() {
+            const container = document.getElementById('transactionList');
+            container.innerHTML = '';
+            
+            transactions.slice(0, 5).forEach(tx => {
+                const item = document.createElement('div');
+                item.className = 'transaction-item';
+                item.onclick = function() { showTransactionDetail(tx); };
+                item.innerHTML = `
+                    <div class="transaction-info">
+                        <div class="transaction-icon ${tx.type}">
+                            <i class="fas ${tx.icon}"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>${tx.title}</h4>
+                            <p>${tx.desc}</p>
+                        </div>
+                    </div>
+                    <div class="transaction-amount ${tx.positive ? 'credit' : 'debit'}">
+                        <h4>${tx.positive ? '+' : ''}$${Math.abs(tx.amount).toFixed(2)}</h4>
+                        <p>${tx.date}</p>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function renderAllTransactions() {
+            const container = document.getElementById('allTransactionsList');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            transactions.forEach(tx => {
+                const item = document.createElement('div');
+                item.className = 'transaction-item';
+                item.onclick = function() { showTransactionDetail(tx); };
+                item.innerHTML = `
+                    <div class="transaction-info">
+                        <div class="transaction-icon ${tx.type}">
+                            <i class="fas ${tx.icon}"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>${tx.title}</h4>
+                            <p>${tx.desc}</p>
+                        </div>
+                    </div>
+                    <div class="transaction-amount ${tx.positive ? 'credit' : 'debit'}">
+                        <h4>${tx.positive ? '+' : ''}$${Math.abs(tx.amount).toFixed(2)}</h4>
+                        <p>${tx.date}</p>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function showTransactionDetail(tx) {
+            const modal = document.getElementById('transactionDetailModal');
+            
+            // Update modal content
+            document.getElementById('detailAmount').textContent = (tx.positive ? '+' : '-') + '$' + Math.abs(tx.amount).toFixed(2);
+            document.getElementById('detailAmount').style.color = tx.positive ? 'var(--success)' : 'var(--danger)';
+            document.getElementById('detailDescription').textContent = tx.title + ' - ' + tx.desc;
+            document.getElementById('detailId').textContent = 'TF-' + Date.now().toString().slice(-8);
+            document.getElementById('detailDate').textContent = tx.date;
+            document.getElementById('detailCategory').textContent = tx.category || 'General';
+            
+            // Update icon
+            const iconDiv = document.getElementById('detailIcon');
+            iconDiv.innerHTML = `<i class="fas ${tx.icon}"></i>`;
+            iconDiv.style.background = tx.positive ? 'rgba(72, 187, 120, 0.1)' : 'rgba(229, 62, 62, 0.1)';
+            iconDiv.style.color = tx.positive ? 'var(--success)' : 'var(--danger)';
+            
+            modal.classList.add('active');
+        }
+
+        function toggleBalance() {
+            const balanceEl = document.getElementById('totalBalance');
+            const eyeIcon = document.getElementById('eyeIcon');
+            balanceVisible = !balanceVisible;
+            
+            if (balanceVisible) {
+                balanceEl.textContent = '$' + currentBalance.toLocaleString('en-US', {minimumFractionDigits: 2});
+                eyeIcon.className = 'fas fa-eye';
+            } else {
+                balanceEl.textContent = '••••••';
+                eyeIcon.className = 'fas fa-eye-slash';
+            }
+        }
+
+        // Send Money Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function selectQuickContact(name, email) {
+            document.getElementById('recipientName').value = name;
+            document.getElementById('recipientAccount').value = email;
+            document.getElementById('modalRecipientName').value = name;
+            document.getElementById('modalRecipientAccount').value = email;
+            showToast(`Selected: ${name}`, 'success');
+        }
+
+        function confirmSendMoney() {
+            const amount = parseFloat(document.getElementById('modalTransferAmount').value);
+            const recipient = document.getElementById('modalRecipientName').value;
+            const recipientAccount = document.getElementById('modalRecipientAccount').value;
+            const fromAccount = document.getElementById('modalFromAccount').value;
+            const note = document.getElementById('modalTransferNote').value;
+            
+            if (!amount || amount <= 0) {
+                showToast('Please enter a valid amount', 'error');
+                return;
+            }
+            
+            if (!recipient || !recipientAccount) {
+                showToast('Please enter recipient details', 'error');
+                return;
+            }
+            
+            // Store pending transfer
+            pendingTransfer = {
+                amount: amount,
+                recipient: recipient,
+                recipientAccount: recipientAccount,
+                fromAccount: fromAccount === 'checking' ? 'Checking Account' : 'Savings Account',
+                note: note || '-'
+            };
+            
+            // Update confirmation modal
+            document.getElementById('confirmTransferAmount').textContent = '$' + amount.toFixed(2);
+            document.getElementById('confirmRecipient').textContent = recipient;
+            document.getElementById('confirmFromAccount').textContent = pendingTransfer.fromAccount;
+            document.getElementById('confirmNote').textContent = note || '-';
+            
+            closeModal('sendMoneyModal');
+            document.getElementById('confirmTransferModal').classList.add('active');
+        }
+
+        function executeTransfer() {
+            const pin = document.getElementById('transferPin').value;
+            
+            if (pin.length !== 4) {
+                showToast('Please enter 4-digit PIN', 'error');
+                return;
+            }
+            
+            // Execute transfer
+            const tx = {
+                id: Date.now(),
+                type: 'transfer',
+                title: 'Transfer to ' + pendingTransfer.recipient,
+                desc: pendingTransfer.recipientAccount,
+                amount: -pendingTransfer.amount,
+                date: 'Just now',
+                icon: 'fa-paper-plane',
+                positive: false,
+                category: 'Transfer',
+                status: 'Completed'
+            };
+            
+            transactions.unshift(tx);
+            currentBalance -= pendingTransfer.amount;
+            
+            renderTransactions();
+            renderAllTransactions();
+            updateBalanceDisplay();
+            
+            // Generate receipt
+            generateReceipt(pendingTransfer);
+            
+            closeModal('confirmTransferModal');
+            document.getElementById('receiptModal').classList.add('active');
+            
+            // Clear form
+            document.getElementById('modalTransferAmount').value = '';
+            document.getElementById('modalRecipientName').value = '';
+            document.getElementById('modalRecipientAccount').value = '';
+            document.getElementById('modalTransferNote').value = '';
+            document.getElementById('transferPin').value = '';
+        }
+
+        function generateReceipt(transfer) {
+            const now = new Date();
+            document.getElementById('receiptId').textContent = 'TF-' + Date.now().toString().slice(-8);
+            document.getElementById('receiptDate').textContent = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            document.getElementById('receiptTime').textContent = now.toLocaleTimeString('en-US');
+            document.getElementById('receiptFrom').textContent = transfer.fromAccount;
+            document.getElementById('receiptTo').textContent = transfer.recipient;
+            document.getElementById('receiptAmount').textContent = '$' + transfer.amount.toFixed(2);
+            document.getElementById('receiptTotal').textContent = '$' + transfer.amount.toFixed(2);
+        }
+
+        function downloadReceipt() {
+            const receiptContent = document.getElementById('transferReceipt').innerText;
+            const blob = new Blob([receiptContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'TrustFunding-Receipt-' + Date.now() + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showToast('Receipt downloaded!', 'success');
+        }
+
+        // Add Money Functions
+        function processDeposit() {
+            const amount = parseFloat(document.getElementById('depositAmountInput').value);
+            const toAccount = document.getElementById('depositToAccount').value;
+            const method = document.getElementById('depositMethod').value;
+            const reference = document.getElementById('depositReference').value;
+            
+            if (!amount || amount <= 0) {
+                showToast('Please enter a valid amount', 'error');
+                return;
+            }
+            
+            // Add transaction
+            const tx = {
+                id: Date.now(),
+                type: 'deposit',
+                title: reference || 'Deposit via ' + method,
+                desc: 'To: ' + (toAccount === 'checking' ? 'Checking' : 'Savings') + ' Account',
+                amount: amount,
+                date: 'Just now',
+                icon: 'fa-plus',
+                positive: true,
+                category: 'Deposit',
+                status: 'Completed'
+            };
+            
+            transactions.unshift(tx);
+            currentBalance += amount;
+            
+            renderTransactions();
+            renderAllTransactions();
+            updateBalanceDisplay();
+            
+            closeModal('addMoneyModal');
+            showToast(`Successfully added $${amount.toFixed(2)}!`, 'success');
+            
+            // Clear form
+            document.getElementById('depositAmountInput').value = '';
+            document.getElementById('depositReference').value = '';
+        }
+
+        function updateBalanceDisplay() {
+            if (balanceVisible) {
+                document.getElementById('totalBalance').textContent = '$' + currentBalance.toLocaleString('en-US', {minimumFractionDigits: 2});
+            }
+        }
+
+        // Transfer Page Function
+        function processTransferFromPage() {
+            const amount = parseFloat(document.getElementById('transferAmountInput').value);
+            const recipient = document.getElementById('recipientName').value;
+            const recipientAccount = document.getElementById('recipientAccount').value;
+            const fromAccount = document.getElementById('fromAccount').value;
+            const note = document.getElementById('transferNote').value;
+            
+            if (!amount || amount <= 0) {
+                showToast('Please enter a valid amount', 'error');
+                return;
+            }
+            
+            if (!recipient || !recipientAccount) {
+                showToast('Please enter recipient details', 'error');
+                return;
+            }
+            
+            // Store pending transfer
+            pendingTransfer = {
+                amount: amount,
+                recipient: recipient,
+                recipientAccount: recipientAccount,
+                fromAccount: fromAccount === 'checking' ? 'Checking Account' : 'Savings Account',
+                note: note || '-'
+            };
+            
+            // Update confirmation modal
+            document.getElementById('confirmTransferAmount').textContent = '$' + amount.toFixed(2);
+            document.getElementById('confirmRecipient').textContent = recipient;
+            document.getElementById('confirmFromAccount').textContent = pendingTransfer.fromAccount;
+            document.getElementById('confirmNote').textContent = note || '-';
+            
+            document.getElementById('confirmTransferModal').classList.add('active');
+        }
+
+        // Card Management
+        function toggleCardFreeze() {
+            const toggle = document.getElementById('freezeToggle');
+            toggle.classList.toggle('active');
+            const isFrozen = toggle.classList.contains('active');
+            
+            const card1 = document.getElementById('card1');
+            const card2 = document.getElementById('card2');
+            
+            if (isFrozen) {
+                card1.style.opacity = '0.5';
+                card1.style.filter = 'grayscale(100%)';
+                card2.style.opacity = '0.5';
+                card2.style.filter = 'grayscale(100%)';
+                showToast('Cards frozen successfully', 'warning');
+            } else {
+                card1.style.opacity = '1';
+                card1.style.filter = 'none';
+                card2.style.opacity = '1';
+                card2.style.filter = 'none';
+                showToast('Cards unfrozen', 'success');
+            }
+        }
+
+        function toggleSetting(element, settingName) {
+            element.classList.toggle('active');
+            const isActive = element.classList.contains('active');
+            showToast(`${settingName} ${isActive ? 'enabled' : 'disabled'}`, 'success');
+        }
+
+        // Biometric Login
+        function toggleBiometric() {
+            const toggle = document.getElementById('bioToggle');
+            toggle.classList.toggle('active');
+            const isActive = toggle.classList.contains('active');
+            
+            if (isActive) {
+                // Check if browser supports biometric
+                if (window.PublicKeyCredential) {
+                    showToast('Biometric login enabled. Use fingerprint/face ID on next login.', 'success');
+                } else {
+                    showToast('Biometric not supported on this device', 'error');
+                    toggle.classList.remove('active');
+                }
+            } else {
+                showToast('Biometric login disabled', 'success');
+            }
+        }
+
+        // Dark Mode
+        function toggleDarkMode() {
+            const toggle = document.getElementById('darkModeToggle');
+            toggle.classList.toggle('active');
+            const isDark = toggle.classList.contains('active');
+            
+            document.body.classList.toggle('dark-mode', isDark);
+            showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled', 'success');
+            
+            // Re-render chart with new colors
+            setTimeout(initChart, 300);
+        }
+
+        // Compact Mode
+        function toggleCompactMode() {
+            const toggle = document.getElementById('compactToggle');
+            toggle.classList.toggle('active');
+            const isCompact = toggle.classList.contains('active');
+            
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (isCompact) {
+                    card.style.padding = '1rem';
+                    card.style.marginBottom = '1rem';
+                } else {
+                    card.style.padding = '1.5rem';
+                    card.style.marginBottom = '1.5rem';
+                }
+            });
+            
+            showToast(isCompact ? 'Compact view enabled' : 'Compact view disabled', 'success');
+        }
+
+        // Profile Edit
+        function toggleEditProfile() {
+            const display = document.getElementById('profileDisplay');
+            const edit = document.getElementById('profileEdit');
+            
+            display.classList.toggle('hidden');
+            edit.classList.toggle('active');
+        }
+
+        function saveProfile() {
+            const newName = document.getElementById('editName').value;
+            const newEmail = document.getElementById('editEmail').value;
+            const newPhone = document.getElementById('editPhone').value;
+            
+            if (!newName || !newEmail) {
+                showToast('Name and email are required', 'error');
+                return;
+            }
+            
+            // Update displays
+            document.getElementById('displayName').textContent = newName;
+            document.getElementById('displayEmail').textContent = newEmail;
+            document.getElementById('displayPhone').textContent = newPhone;
+            document.getElementById('headerName').textContent = newName;
+            
+            // Update avatar
+            const initials = newName.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('headerAvatar').textContent = initials;
+            
+            // Update cards
+            const cardName = newName.toUpperCase();
+            document.getElementById('cardHolderName1').textContent = cardName;
+            document.getElementById('cardHolderName2').textContent = cardName;
+            
+            toggleEditProfile();
+            showToast('Profile updated successfully!', 'success');
+        }
+
+        // Investment Detail
+        function showInvestmentDetail(symbol, name, shares, value, change) {
+            showToast(`${symbol}: ${shares} shares at $${value.toLocaleString()} (${change > 0 ? '+' : ''}${change}%)`, 'info');
+        }
+
+        function showPortfolio() {
+            showToast('Portfolio report generated and downloaded!', 'success');
+            // Simulate download
+            const portfolioData = `TRUST FUNDING PORTFOLIO REPORT\n\nGenerated: ${new Date().toLocaleString()}\n\nHoldings:\n- AAPL: 50 shares ($8,450.00)\n- NVDA: 20 shares ($12,280.00)\n- BTC: 0.25 BTC ($10,750.00)\n\nTotal Value: $45,280.50\nTotal Return: +18.4%`;
+            
+            const blob = new Blob([portfolioData], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Portfolio-Report-' + new Date().toISOString().split('T')[0] + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Notifications
+        function showNotifications() {
+            showToast('You have 3 new notifications:\n1. Transfer completed\n2. Deposit received\n3. Security alert', 'info');
+            document.getElementById('notifBadge').style.display = 'none';
+        }
+
+        // Statements
+        function downloadStatements() {
+            const statementData = `TRUST FUNDING - ACCOUNT STATEMENT\n\nAccount Holder: ${document.getElementById('headerName').textContent}\nStatement Period: Last 30 Days\nGenerated: ${new Date().toLocaleString()}\n\nTransactions:\n${transactions.map(tx => `${tx.date}: ${tx.title} ${tx.positive ? '+' : ''}$${Math.abs(tx.amount).toFixed(2)}`).join('\n')}\n\nCurrent Balance: $${currentBalance.toFixed(2)}`;
+            
+            const blob = new Blob([statementData], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'TrustFunding-Statement-' + new Date().toISOString().split('T')[0] + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showToast('Statement downloaded!', 'success');
+        }
+
+        // Chart
+        function updateChart() {
+            const period = document.getElementById('chartPeriod').value;
+            showToast(`Chart updated: ${period === '7' ? 'Last 7 Days' : period === '30' ? 'Last 30 Days' : 'This Year'}`, 'success');
+            initChart();
+        }
+
+        function initChart() {
+            const canvas = document.getElementById('spendingChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = 200;
+            
+            // Sample data based on selection
+            const period = document.getElementById('chartPeriod')?.value || '7';
+            let data, labels;
+            
+            if (period === '7') {
+                data = [65, 59, 80, 81, 56, 55, 40];
+                labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            } else if (period === '30') {
+                data = [45, 60, 70, 50, 80, 65, 75, 55, 60, 70];
+                labels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+            } else {
+                data = [55, 65, 60, 70, 75, 80, 65, 70, 60, 75, 80, 85];
+                labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            }
+            
+            const width = canvas.width;
+            const height = canvas.height;
+            const padding = 40;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, width, height);
+            
+            // Draw gradient fill
+            const gradient = ctx.createLinearGradient(0, 0, 0, height);
+            gradient.addColorStop(0, 'rgba(56, 178, 172, 0.3)');
+            gradient.addColorStop(1, 'rgba(56, 178, 172, 0)');
+            
+            ctx.beginPath();
+            ctx.moveTo(padding, height - padding);
+            
+            data.forEach((value, index) => {
+                const x = padding + (index / (data.length - 1)) * chartWidth;
+                const y = height - padding - (value / 100) * chartHeight;
+                ctx.lineTo(x, y);
+            });
+            
+            ctx.lineTo(width - padding, height - padding);
+            ctx.closePath();
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // Draw line
+            ctx.beginPath();
+            ctx.strokeStyle = '#38b2ac';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            data.forEach((value, index) => {
+                const x = padding + (index / (data.length - 1)) * chartWidth;
+                const y = height - padding - (value / 100) * chartHeight;
+                if (index === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            // Draw points
+            data.forEach((value, index) => {
+                const x = padding + (index / (data.length - 1)) * chartWidth;
+                const y = height - padding - (value / 100) * chartHeight;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = document.body.classList.contains('dark-mode') ? '#2d3748' : '#fff';
+                ctx.fill();
+                ctx.strokeStyle = '#38b2ac';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+            
+            // Draw labels
+            ctx.fillStyle = document.body.classList.contains('dark-mode') ? '#a0aec0' : '#718096';
+            ctx.font = '12px Inter';
+            ctx.textAlign = 'center';
+            
+            labels.forEach((label, index) => {
+                const x = padding + (index / (labels.length - 1)) * chartWidth;
+                ctx.fillText(label, x, height - 10);
+            });
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: 'fa-check-circle',
+                error: 'fa-exclamation-circle',
+                warning: 'fa-exclamation-triangle',
+                info: 'fa-info-circle'
+            };
+            
+            const colors = {
+                success: '#48bb78',
+                error: '#e53e3e',
+                warning: '#d69e2e',
+                info: '#4299e1'
+            };
+            
+            // Handle multiline messages
+            const formattedMessage = message.replace(/\n/g, '<br>');
+            
+            toast.innerHTML = `
+                <i class="fas ${icons[type]}" style="color: ${colors[type]}; font-size: 1.5rem;"></i>
+                <span style="font-weight: 500;">${formattedMessage}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
